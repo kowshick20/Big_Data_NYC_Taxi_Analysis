@@ -1,0 +1,41 @@
+time_period,hotspot_rank,area_name,latitude,longitude,trip_count,business_note
+Afternoon,1,Midtown Manhattan,40.755,-73.97500000000001,189547,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,2,Midtown Manhattan,40.755,-73.985,133458,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,3,Midtown Manhattan,40.745000000000005,-73.985,132702,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,4,Midtown Manhattan,40.765,-73.97500000000001,132005,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,5,Midtown Manhattan,40.765,-73.965,129641,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,6,Midtown Manhattan,40.765,-73.985,117990,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,7,Upper Manhattan,40.775000000000006,-73.955,115229,Top afternoon hotspot centered on Upper Manhattan.
+Afternoon,8,Midtown Manhattan,40.745000000000005,-73.995,115010,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,9,Midtown Manhattan,40.755,-73.995,106823,Top afternoon hotspot centered on Midtown Manhattan.
+Afternoon,10,"Lat 40.735, Lon -73.995",40.735,-73.995,92572,"Top afternoon hotspot centered on Lat 40.735, Lon -73.995."
+Evening,1,Midtown Manhattan,40.755,-73.97500000000001,242578,Top evening hotspot centered on Midtown Manhattan.
+Evening,2,Midtown Manhattan,40.765,-73.985,172932,Top evening hotspot centered on Midtown Manhattan.
+Evening,3,Midtown Manhattan,40.745000000000005,-73.985,169352,Top evening hotspot centered on Midtown Manhattan.
+Evening,4,Midtown Manhattan,40.755,-73.985,155454,Top evening hotspot centered on Midtown Manhattan.
+Evening,5,Midtown Manhattan,40.765,-73.97500000000001,146482,Top evening hotspot centered on Midtown Manhattan.
+Evening,6,Midtown Manhattan,40.745000000000005,-73.995,140138,Top evening hotspot centered on Midtown Manhattan.
+Evening,7,Midtown Manhattan,40.765,-73.965,134166,Top evening hotspot centered on Midtown Manhattan.
+Evening,8,Midtown Manhattan,40.755,-73.995,127231,Top evening hotspot centered on Midtown Manhattan.
+Evening,9,Upper Manhattan,40.775000000000006,-73.955,118247,Top evening hotspot centered on Upper Manhattan.
+Evening,10,"Lat 40.735, Lon -73.995",40.735,-73.995,116776,"Top evening hotspot centered on Lat 40.735, Lon -73.995."
+Morning,1,Midtown Manhattan,40.755,-73.97500000000001,165790,Top morning hotspot centered on Midtown Manhattan.
+Morning,2,Midtown Manhattan,40.755,-73.995,159070,Top morning hotspot centered on Midtown Manhattan.
+Morning,3,Midtown Manhattan,40.765,-73.965,128969,Top morning hotspot centered on Midtown Manhattan.
+Morning,4,Upper Manhattan,40.775000000000006,-73.955,128639,Top morning hotspot centered on Upper Manhattan.
+Morning,5,Midtown Manhattan,40.745000000000005,-73.995,123306,Top morning hotspot centered on Midtown Manhattan.
+Morning,6,Midtown Manhattan,40.745000000000005,-73.985,123294,Top morning hotspot centered on Midtown Manhattan.
+Morning,7,Midtown Manhattan,40.755,-73.985,116640,Top morning hotspot centered on Midtown Manhattan.
+Morning,8,Midtown Manhattan,40.765,-73.985,115564,Top morning hotspot centered on Midtown Manhattan.
+Morning,9,"Lat 40.735, Lon -73.985",40.735,-73.985,93986,"Top morning hotspot centered on Lat 40.735, Lon -73.985."
+Morning,10,Midtown Manhattan,40.745000000000005,-73.97500000000001,90879,Top morning hotspot centered on Midtown Manhattan.
+Night,1,"Lat 40.725, Lon -73.985",40.725,-73.985,135732,"Top night hotspot centered on Lat 40.725, Lon -73.985."
+Night,2,Midtown Manhattan,40.765,-73.985,126586,Top night hotspot centered on Midtown Manhattan.
+Night,3,Midtown Manhattan,40.745000000000005,-73.985,122850,Top night hotspot centered on Midtown Manhattan.
+Night,4,Lower Manhattan,40.725,-73.995,122376,Top night hotspot centered on Lower Manhattan.
+Night,5,Midtown Manhattan,40.755,-73.985,114386,Top night hotspot centered on Midtown Manhattan.
+Night,6,"Lat 40.735, Lon -74.005",40.735,-74.00500000000001,110426,"Top night hotspot centered on Lat 40.735, Lon -74.005."
+Night,7,Midtown Manhattan,40.755,-73.97500000000001,108502,Top night hotspot centered on Midtown Manhattan.
+Night,8,"Lat 40.735, Lon -73.985",40.735,-73.985,105386,"Top night hotspot centered on Lat 40.735, Lon -73.985."
+Night,9,"Lat 40.745, Lon -74.005",40.745000000000005,-74.00500000000001,89856,"Top night hotspot centered on Lat 40.745, Lon -74.005."
+Night,10,Midtown Manhattan,40.745000000000005,-73.995,85668,Top night hotspot centered on Midtown Manhattan.

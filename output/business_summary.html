@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Taxi Demand and Price Story</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #0f172a;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+    .hero {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.10);
+      margin-bottom: 24px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 8px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .value {
+      font-size: 26px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .section {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      color: #334155;
+      background: #f8fafc;
+    }
+    .small {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>NYC Taxi Demand and Price Story</h1>
+      <p class="small">
+        This post-analysis translates the Spark outputs into a business view. It answers two practical questions:
+        where demand concentrates during the day, and what price level riders typically face in those peak-demand locations.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Busiest Hour</div>
+          <div class="value">18:00</div>
+          <div class="small">721,865 trips citywide</div>
+        </div>
+        <div class="card">
+          <div class="label">Strongest Peak Area</div>
+          <div class="value">Midtown Manhattan</div>
+          <div class="small">Best-performing location during the busiest hour</div>
+        </div>
+        <div class="card">
+          <div class="label">Highest Peak-Hour Price</div>
+          <div class="value">$17.02</div>
+          <div class="small">Lat 40.725, Lon -73.985 at 04:00</div>
+        </div>
+        <div class="card">
+          <div class="label">Lowest Peak-Hour Price</div>
+          <div class="value">$9.96</div>
+          <div class="small">Midtown Manhattan at 06:00</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Hotspot Map by Time Period</h2>
+      <p class="small">
+        Each circle marks a high-demand pickup area. Bigger circles mean more trips. Hover the map in a browser to see area details.
+      </p>
+      
+    <svg viewBox="0 0 860 520" role="img" aria-label="Hotspot map by time period">
+      <rect x="0" y="0" width="860" height="520" fill="#f8fafc" rx="18"></rect>
+      <rect x="50" y="50" width="760" height="420" fill="#e5eef5" stroke="#94a3b8"></rect>
+      <line x1="50" y1="470" x2="810" y2="470" stroke="#64748b"></line>
+      <line x1="50" y1="50" x2="50" y2="470" stroke="#64748b"></line>
+      <text x="430" y="508" text-anchor="middle" font-size="14" fill="#334155">Longitude</text>
+      <text x="16" y="260" transform="rotate(-90 16 260)" text-anchor="middle" font-size="14" fill="#334155">Latitude</text>
+      <circle cx="430.00" cy="230.00" r="23.19" fill="#e9c46a" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Afternoon: Midtown Manhattan | Trips: 189,547 | Approx coords: 40.755, -73.975</title></circle><circle cx="303.33" cy="230.00" r="18.10" fill="#e9c46a" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Afternoon: Midtown Manhattan | Trips: 133,458 | Approx coords: 40.755, -73.985</title></circle><circle cx="303.33" cy="290.00" r="18.04" fill="#e9c46a" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Afternoon: Midtown Manhattan | Trips: 132,702 | Approx coords: 40.745, -73.985</title></circle><circle cx="430.00" cy="170.00" r="17.97" fill="#e9c46a" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Afternoon: Midtown Manhattan | Trips: 132,005 | Approx coords: 40.765, -73.975</title></circle><circle cx="556.67" cy="170.00" r="17.76" fill="#e9c46a" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Afternoon: Midtown Manhattan | Trips: 129,641 | Approx coords: 40.765, -73.965</title></circle><circle cx="430.00" cy="230.00" r="28.00" fill="#e76f51" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Evening: Midtown Manhattan | Trips: 242,578 | Approx coords: 40.755, -73.975</title></circle><circle cx="303.33" cy="170.00" r="21.68" fill="#e76f51" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Evening: Midtown Manhattan | Trips: 172,932 | Approx coords: 40.765, -73.985</title></circle><circle cx="303.33" cy="290.00" r="21.36" fill="#e76f51" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Evening: Midtown Manhattan | Trips: 169,352 | Approx coords: 40.745, -73.985</title></circle><circle cx="303.33" cy="230.00" r="20.10" fill="#e76f51" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Evening: Midtown Manhattan | Trips: 155,454 | Approx coords: 40.755, -73.985</title></circle><circle cx="430.00" cy="170.00" r="19.28" fill="#e76f51" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Evening: Midtown Manhattan | Trips: 146,482 | Approx coords: 40.765, -73.975</title></circle><circle cx="430.00" cy="230.00" r="21.04" fill="#2a9d8f" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Morning: Midtown Manhattan | Trips: 165,790 | Approx coords: 40.755, -73.975</title></circle><circle cx="176.67" cy="230.00" r="20.43" fill="#2a9d8f" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Morning: Midtown Manhattan | Trips: 159,070 | Approx coords: 40.755, -73.995</title></circle><circle cx="556.67" cy="170.00" r="17.70" fill="#2a9d8f" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Morning: Midtown Manhattan | Trips: 128,969 | Approx coords: 40.765, -73.965</title></circle><circle cx="683.33" cy="110.00" r="17.67" fill="#2a9d8f" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Morning: Upper Manhattan | Trips: 128,639 | Approx coords: 40.775, -73.955</title></circle><circle cx="176.67" cy="290.00" r="17.18" fill="#2a9d8f" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Morning: Midtown Manhattan | Trips: 123,306 | Approx coords: 40.745, -73.995</title></circle><circle cx="303.33" cy="410.00" r="18.31" fill="#264653" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Night: Lat 40.725, Lon -73.985 | Trips: 135,732 | Approx coords: 40.725, -73.985</title></circle><circle cx="303.33" cy="170.00" r="17.48" fill="#264653" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Night: Midtown Manhattan | Trips: 126,586 | Approx coords: 40.765, -73.985</title></circle><circle cx="303.33" cy="290.00" r="17.14" fill="#264653" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Night: Midtown Manhattan | Trips: 122,850 | Approx coords: 40.745, -73.985</title></circle><circle cx="176.67" cy="410.00" r="17.10" fill="#264653" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Night: Lower Manhattan | Trips: 122,376 | Approx coords: 40.725, -73.995</title></circle><circle cx="303.33" cy="230.00" r="16.37" fill="#264653" fill-opacity="0.62" stroke="#1f2937" stroke-width="1.2"><title>Night: Midtown Manhattan | Trips: 114,386 | Approx coords: 40.755, -73.985</title></circle>
+      <rect x="20" y="24" width="14" height="14" fill="#2a9d8f"></rect><text x="40" y="36" font-size="14" fill="#111827">Morning</text><rect x="20" y="48" width="14" height="14" fill="#e9c46a"></rect><text x="40" y="60" font-size="14" fill="#111827">Afternoon</text><rect x="20" y="72" width="14" height="14" fill="#e76f51"></rect><text x="40" y="84" font-size="14" fill="#111827">Evening</text><rect x="20" y="96" width="14" height="14" fill="#264653"></rect><text x="40" y="108" font-size="14" fill="#111827">Night</text>
+    </svg>
+    
+    </section>
+
+    <section class="section">
+      <h2>Explainable Results</h2>
+      <p class="small">
+        These are the main findings translated into plain language, with the evidence and business interpretation shown together.
+      </p>
+      <div class="cards">
+        <div class="card"><div class="label">Peak demand is concentrated in the evening commute window</div><div class="small"><strong>Evidence:</strong> The busiest citywide hour is 18:00 with 721,865 trips, and the strongest top-location demand appears at 19:00 in Midtown Manhattan with 51,645 trips.</div><div class="small" style="margin-top:10px;"><strong>Why it matters:</strong> This suggests that dispatch, pricing monitoring, and operational readiness should be strongest in the late afternoon and early evening window.</div></div><div class="card"><div class="label">Midtown Manhattan is the dominant recurring demand center</div><div class="small"><strong>Evidence:</strong> The most frequent top-demand area is Midtown Manhattan, and it remains the leading area from 05:00 to 23:00 in the hourly business output.</div><div class="small" style="margin-top:10px;"><strong>Why it matters:</strong> Demand is not randomly spread across the city. One central business district repeatedly anchors pickup demand, which is useful for vehicle positioning and staffing.</div></div><div class="card"><div class="label">Night trips cost more on average because they are longer, not because price per mile spikes</div><div class="small"><strong>Evidence:</strong> Night has the highest average total payment at $15.77, while Night also has the longest average trip distance at 5.00 miles. By contrast, 06:00 in Midtown Manhattan is the lowest observed top-demand hourly price at $9.96.</div><div class="small" style="margin-top:10px;"><strong>Why it matters:</strong> Higher nighttime payment is mainly explained by longer rides rather than a dramatic shift into premium pricing.</div></div><div class="card"><div class="label">Evening demand is the most sustained high-volume period</div><div class="small"><strong>Evidence:</strong> Evening has the highest average trip count among top-demand areas at 48,516 trips, while evening hours such as 18:00 to 21:00 all show very strong demand in the hourly table.</div><div class="small" style="margin-top:10px;"><strong>Why it matters:</strong> This is the most operationally important demand window because high volume is sustained over several hours, not just a single sharp peak.</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Feature Comparison</h2>
+      <p class="small">
+        This PNG combines two comparisons: hourly demand against average price, and average cost against trip distance.
+      </p>
+      <img src="feature_comparison.png" alt="Cost versus distance chart" style="max-width:100%; border-radius:18px; border:1px solid #dbeafe;" />
+    </section>
+
+    <section class="section">
+      <h2>Where Demand Is Strongest Each Hour</h2>
+      <p class="small">
+        This table names the top pickup area for each hour of the day and adds a simple pricing readout for non-technical teams.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Hour</th>
+            <th>Daypart</th>
+            <th>Top Area</th>
+            <th>Trips</th>
+            <th>Average Total Paid</th>
+            <th>Average Price Per Mile</th>
+            <th>Price Level</th>
+            <th>Business Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>00:00</td><td>Night</td><td>Lat 40.725, Lon -73.985</td><td>23,158</td><td>$15.89</td><td>$5.24</td><td>Standard</td><td>Healthy demand around Lat 40.725, Lon -73.985 with standard pricing.</td></tr><tr><td>01:00</td><td>Night</td><td>Lat 40.725, Lon -73.985</td><td>21,819</td><td>$15.75</td><td>$0.98</td><td>Standard</td><td>Healthy demand around Lat 40.725, Lon -73.985 with standard pricing.</td></tr><tr><td>02:00</td><td>Night</td><td>Lat 40.725, Lon -73.985</td><td>19,853</td><td>$15.64</td><td>$4.91</td><td>Standard</td><td>Healthy demand around Lat 40.725, Lon -73.985 with standard pricing.</td></tr><tr><td>03:00</td><td>Night</td><td>Lat 40.725, Lon -73.985</td><td>14,967</td><td>$16.27</td><td>$4.71</td><td>Standard</td><td>Moderate demand around Lat 40.725, Lon -73.985 with standard pricing.</td></tr><tr><td>04:00</td><td>Night</td><td>Lat 40.725, Lon -73.985</td><td>8,713</td><td>$17.02</td><td>$4.42</td><td>Standard</td><td>Moderate demand around Lat 40.725, Lon -73.985 with standard pricing.</td></tr><tr><td>05:00</td><td>Morning</td><td>Midtown Manhattan</td><td>8,309</td><td>$12.03</td><td>$5.07</td><td>Standard</td><td>Moderate demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>06:00</td><td>Morning</td><td>Midtown Manhattan</td><td>25,630</td><td>$9.96</td><td>$5.64</td><td>Budget</td><td>Healthy demand around Midtown Manhattan with budget pricing.</td></tr><tr><td>07:00</td><td>Morning</td><td>Midtown Manhattan</td><td>26,071</td><td>$10.76</td><td>$6.21</td><td>Standard</td><td>Healthy demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>08:00</td><td>Morning</td><td>Midtown Manhattan</td><td>29,574</td><td>$12.80</td><td>$6.40</td><td>Standard</td><td>Healthy demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>09:00</td><td>Morning</td><td>Midtown Manhattan</td><td>31,818</td><td>$13.51</td><td>$6.57</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>10:00</td><td>Morning</td><td>Midtown Manhattan</td><td>31,562</td><td>$13.63</td><td>$6.34</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>11:00</td><td>Morning</td><td>Midtown Manhattan</td><td>36,702</td><td>$13.86</td><td>$0.98</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>12:00</td><td>Afternoon</td><td>Midtown Manhattan</td><td>39,368</td><td>$14.21</td><td>$6.40</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>13:00</td><td>Afternoon</td><td>Midtown Manhattan</td><td>38,762</td><td>$14.94</td><td>$6.20</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>14:00</td><td>Afternoon</td><td>Midtown Manhattan</td><td>40,184</td><td>$15.52</td><td>$6.09</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>15:00</td><td>Afternoon</td><td>Midtown Manhattan</td><td>37,617</td><td>$15.43</td><td>$6.08</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>16:00</td><td>Afternoon</td><td>Midtown Manhattan</td><td>33,616</td><td>$15.80</td><td>$6.33</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>17:00</td><td>Evening</td><td>Midtown Manhattan</td><td>41,998</td><td>$15.25</td><td>$6.76</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>18:00</td><td>Evening</td><td>Midtown Manhattan</td><td>49,235</td><td>$14.73</td><td>$6.89</td><td>Standard</td><td>Very strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>19:00</td><td>Evening</td><td>Midtown Manhattan</td><td>51,645</td><td>$14.00</td><td>$6.50</td><td>Standard</td><td>Very strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>20:00</td><td>Evening</td><td>Midtown Manhattan</td><td>51,313</td><td>$14.11</td><td>$5.88</td><td>Standard</td><td>Very strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>21:00</td><td>Evening</td><td>Midtown Manhattan</td><td>48,387</td><td>$14.90</td><td>$5.65</td><td>Standard</td><td>Very strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>22:00</td><td>Night</td><td>Midtown Manhattan</td><td>40,787</td><td>$15.39</td><td>$5.63</td><td>Standard</td><td>Strong demand around Midtown Manhattan with standard pricing.</td></tr><tr><td>23:00</td><td>Night</td><td>Midtown Manhattan</td><td>29,397</td><td>$14.41</td><td>$5.52</td><td>Standard</td><td>Healthy demand around Midtown Manhattan with standard pricing.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Price Level Summary</h2>
+      <p class="small">
+        This summarizes how expensive the top-demand areas are across morning, afternoon, evening, and night.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Time Period</th>
+            <th>Average Total Paid</th>
+            <th>Average Trip Distance</th>
+            <th>Average Price Per Mile</th>
+            <th>Average Trips at Top Spot</th>
+            <th>Price Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Night</td><td>$15.77</td><td>5.00 miles</td><td>$4.49</td><td>22,671</td><td>Standard</td></tr><tr><td>Afternoon</td><td>$15.18</td><td>2.44 miles</td><td>$6.22</td><td>37,909</td><td>Standard</td></tr><tr><td>Evening</td><td>$14.60</td><td>2.32 miles</td><td>$6.33</td><td>48,516</td><td>Standard</td></tr><tr><td>Morning</td><td>$12.36</td><td>3.74 miles</td><td>$5.32</td><td>27,095</td><td>Standard</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Top Time-Based Hotspots</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time Period</th>
+            <th>Rank</th>
+            <th>Area</th>
+            <th>Trips</th>
+            <th>Approximate Coordinates</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Afternoon</td><td>1</td><td>Midtown Manhattan</td><td>189,547</td><td>40.755, -73.975</td></tr><tr><td>Afternoon</td><td>2</td><td>Midtown Manhattan</td><td>133,458</td><td>40.755, -73.985</td></tr><tr><td>Afternoon</td><td>3</td><td>Midtown Manhattan</td><td>132,702</td><td>40.745, -73.985</td></tr><tr><td>Evening</td><td>1</td><td>Midtown Manhattan</td><td>242,578</td><td>40.755, -73.975</td></tr><tr><td>Evening</td><td>2</td><td>Midtown Manhattan</td><td>172,932</td><td>40.765, -73.985</td></tr><tr><td>Evening</td><td>3</td><td>Midtown Manhattan</td><td>169,352</td><td>40.745, -73.985</td></tr><tr><td>Morning</td><td>1</td><td>Midtown Manhattan</td><td>165,790</td><td>40.755, -73.975</td></tr><tr><td>Morning</td><td>2</td><td>Midtown Manhattan</td><td>159,070</td><td>40.755, -73.995</td></tr><tr><td>Morning</td><td>3</td><td>Midtown Manhattan</td><td>128,969</td><td>40.765, -73.965</td></tr><tr><td>Night</td><td>1</td><td>Lat 40.725, Lon -73.985</td><td>135,732</td><td>40.725, -73.985</td></tr><tr><td>Night</td><td>2</td><td>Midtown Manhattan</td><td>126,586</td><td>40.765, -73.985</td></tr><tr><td>Night</td><td>3</td><td>Midtown Manhattan</td><td>122,850</td><td>40.745, -73.985</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
